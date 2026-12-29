@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "repository": "https://github.com/beat-the-buzzer/starlink-orbit-live",
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

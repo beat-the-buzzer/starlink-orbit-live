@@ -105,6 +105,9 @@ export default function GlobeView({ satellites, selectedIndex, onSelect, speed, 
     viewer.imageryLayers.addImageryProvider(
       new Cesium.SingleTileImageryProvider({
         url: `${import.meta.env.BASE_URL}textures/earth.jpg`,
+        // Cesium 1.148 dev 版会校验这两个参数，需与 earth.jpg 实际像素尺寸一致
+        tileWidth: 2048,
+        tileHeight: 1024,
       }),
     )
     viewer.scene.skyAtmosphere.show = true

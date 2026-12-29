@@ -1,0 +1,42 @@
+# Repository: https://github.com/beat-the-buzzer/starlink-orbit-live
+# Live site:  https://beat-the-buzzer.github.io/starlink-orbit-live/
+name: Update Starlink TLE
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tle
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: beat-the-buzzer/starlink-orbit-live
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch latest TLE and slim JSON
+        run: node scripts/build-tle.mjs
+
+      - name: Commit changed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/starlink.json public/data/manifest.json
+          if git diff --cached --quiet; then
+            echo "No data change, skip commit"
+          else
+            git commit -m "chore: update starlink TLE ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            git push origin HEAD:main
+          fi
