@@ -64,7 +64,7 @@ npm run update:tle   # 手动抓取最新 TLE 并更新 public/data/
 
 1. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 2. **Settings → Actions → General → Workflow permissions** 设为 **Read and write permissions**，否则 `update-tle.yml` 提交数据会报 403。
-3. 推送到 `main` 后 `deploy.yml` 自动构建发布；访问 https://beat-the-buzzer.github.io/starlink-orbit-live/ 。
+3. 推送到 `master` 后 `deploy.yml` 自动构建发布；访问 https://beat-the-buzzer.github.io/starlink-orbit-live/ 。
 
 前端使用相对路径 `base: './'` 与 `import.meta.env.BASE_URL` 加载资源，兼容仓库子路径与自定义域名。
 
